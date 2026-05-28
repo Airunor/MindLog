@@ -1,0 +1,21 @@
+# Flutter and Dart generated files
+**/.dart_tool/
+**/build/
+**/.packages
+**/Generated.xcconfig
+**/flutter_export_environment.sh
+
+# IDE and local machine files
+**/.idea/
+*.iml
+.vscode/
+
+# Build outputs
+dist/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

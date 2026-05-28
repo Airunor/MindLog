@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>麦咯 MindLog</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="workspace-pane">
+      <header class="brand-block">
+        <div class="brand-mark" aria-hidden="true">
+          <span>麦</span>
+        </div>
+        <div>
+          <h1>麦咯 MindLog</h1>
+          <p>记录 → 结构化 → 思维关联</p>
+        </div>
+      </header>
+
+      <section class="workspace-actions">
+        <button class="primary-button" id="createWorkspaceButton" type="button">+ 新建工作区</button>
+        <label class="search-box">
+          <span>搜索</span>
+          <input id="workspaceSearch" type="search" placeholder="工作区名称 / 描述">
+        </label>
+      </section>
+
+      <section class="workspace-list" id="workspaceList" aria-label="工作区列表"></section>
+    </aside>
+
+    <main class="workspace-detail">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">当前工作区</p>
+          <h2 id="workspaceTitle">未选择工作区</h2>
+          <p id="workspaceDescription">创建或选择一个工作区开始记录。</p>
+        </div>
+        <button class="ghost-button" id="deleteWorkspaceButton" type="button">删除工作区</button>
+      </section>
+
+      <section class="mobile-tabs" role="tablist" aria-label="移动端视图切换">
+        <button class="tab-button active" data-tab="modules" type="button">模块</button>
+        <button class="tab-button" data-tab="editor" type="button">编辑</button>
+        <button class="tab-button" data-tab="map" type="button">导图</button>
+      </section>
+
+      <section class="content-grid">
+        <section class="module-column panel" data-panel="modules">
+          <div class="panel-heading">
+            <h3>模块</h3>
+            <button class="icon-button" id="createModuleButton" type="button" title="新建模块">+</button>
+          </div>
+          <div class="module-list" id="moduleList" aria-label="模块列表"></div>
+        </section>
+
+        <section class="editor-column panel" data-panel="editor">
+          <div class="panel-heading">
+            <h3>编辑</h3>
+            <div class="editor-actions">
+              <button class="ghost-button" id="duplicateModuleButton" type="button">复制</button>
+              <button class="ghost-button" id="deleteModuleButton" type="button">删除</button>
+              <button class="primary-button" id="saveModuleButton" type="button">保存</button>
+            </div>
+          </div>
+
+          <form class="module-form" id="moduleForm">
+            <input class="title-input" id="moduleTitleInput" type="text" placeholder="模块标题">
+            <div class="form-row">
+              <label>
+                <span>类型</span>
+                <select id="moduleTypeInput">
+                  <option value="note">笔记</option>
+                  <option value="idea">灵感</option>
+                  <option value="task">任务</option>
+                  <option value="bug">Bug</option>
+                  <option value="research">研究</option>
+                </select>
+              </label>
+              <label>
+                <span>颜色</span>
+                <input id="moduleColorInput" type="color" value="#4f8cff">
+              </label>
+              <label class="pin-toggle">
+                <input id="modulePinnedInput" type="checkbox">
+                <span>固定</span>
+              </label>
+            </div>
+            <label>
+              <span>标签</span>
+              <input id="moduleTagsInput" type="text" placeholder="用逗号分隔，例如：机器学习, 数据清洗">
+            </label>
+            <label class="content-label">
+              <span>内容</span>
+              <textarea id="moduleContentInput" placeholder="# 标题&#10;- 列表&#10;&gt; 引用&#10;&#10;写下你的日志、灵感或知识碎片。"></textarea>
+            </label>
+          </form>
+        </section>
+
+        <section class="map-column panel" data-panel="map">
+          <div class="panel-heading">
+            <h3>思维导图</h3>
+            <div class="map-actions">
+              <button class="icon-button" id="zoomOutButton" type="button" title="缩小">−</button>
+              <button class="icon-button" id="resetMapButton" type="button" title="重置">⌂</button>
+              <button class="icon-button" id="zoomInButton" type="button" title="放大">+</button>
+            </div>
+          </div>
+          <div class="map-stage" id="mapStage">
+            <svg id="mindMap" role="img" aria-label="自动生成思维导图"></svg>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="workspaceDialog">
+    <form method="dialog" class="dialog-form">
+      <h2>新建工作区</h2>
+      <label>
+        <span>名称</span>
+        <input id="newWorkspaceName" type="text" required placeholder="例如：机器学习学习日志">
+      </label>
+      <label>
+        <span>描述</span>
+        <textarea id="newWorkspaceDescription" placeholder="这个工作区要整理什么？"></textarea>
+      </label>
+      <menu>
+        <button value="cancel" type="submit">取消</button>
+        <button class="primary-button" id="confirmWorkspaceButton" value="confirm" type="submit">创建</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>
