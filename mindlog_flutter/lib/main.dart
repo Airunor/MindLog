@@ -977,6 +977,7 @@ class EditorPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Panel(
       title: '编辑',
+      headerStackBreakpoint: 620,
       trailing: Wrap(
         spacing: 8,
         children: [
@@ -1338,11 +1339,18 @@ class GridPainter extends CustomPainter {
 }
 
 class Panel extends StatelessWidget {
-  const Panel({super.key, required this.title, required this.child, this.trailing});
+  const Panel({
+    super.key,
+    required this.title,
+    required this.child,
+    this.trailing,
+    this.headerStackBreakpoint = 520,
+  });
 
   final String title;
   final Widget child;
   final Widget? trailing;
+  final double headerStackBreakpoint;
 
   @override
   Widget build(BuildContext context) {
@@ -1358,11 +1366,39 @@ class Panel extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Expanded(child: Text(title, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900))),
-                ?trailing,
-              ],
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final titleWidget = Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
+                );
+                final actions = trailing;
+                if (actions == null) return titleWidget;
+
+                if (constraints.maxWidth < headerStackBreakpoint) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      titleWidget,
+                      const SizedBox(height: 10),
+                      Align(alignment: Alignment.centerRight, child: actions),
+                    ],
+                  );
+                }
+
+                return Row(
+                  children: [
+                    Expanded(child: titleWidget),
+                    const SizedBox(width: 12),
+                    Flexible(
+                      flex: 3,
+                      child: Align(alignment: Alignment.centerRight, child: actions),
+                    ),
+                  ],
+                );
+              },
             ),
             const SizedBox(height: 14),
             Expanded(child: child),
