@@ -11,10 +11,19 @@
 .vscode/
 
 # Build outputs
-dist/
+dist/*
+!dist/windows/
+dist/windows/*
+!dist/windows/*版/
+!dist/windows/*版/**
 
 # Logs
 *.log
+
+# External tooling lives in its own repository.
+iteration_tool/
+iteration_tool_repo/
+mindlog_flutter/test/iteration_preview_test.dart
 
 # OS files
 .DS_Store
